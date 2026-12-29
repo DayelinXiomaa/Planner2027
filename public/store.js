@@ -134,9 +134,38 @@ export function createDefaultState() {
       { id: 'gcat_personal', name: 'Personal y Hogar', icon: '⌂', color: '#c8b6ff' },
     ],
     annualGoals: [
-      { id: 'ag_1', title: 'Construir hábitos consistentes todo 2027' },
-      { id: 'ag_2', title: 'Crecer profesionalmente con calma y foco' },
-      { id: 'ag_3', title: 'Fondo de tranquilidad financiera' },
+      {
+        id: 'ag_1',
+        title: 'Construir hábitos consistentes todo 2027',
+        categoryId: 'gcat_salud',
+        why: 'Sentirme con energía, calma y claridad mental cada día.',
+        target: 'Rutina de mañana + 3 entrenamientos/semana',
+        progress: 35,
+      },
+      {
+        id: 'ag_2',
+        title: 'Crecer profesionalmente con calma y foco',
+        categoryId: 'gcat_carrera',
+        why: 'Avanzar en mis proyectos clave sin agotarme.',
+        target: 'Completar 2 certificaciones y portafolio',
+        progress: 25,
+      },
+      {
+        id: 'ag_3',
+        title: 'Fondo de tranquilidad financiera',
+        categoryId: 'gcat_finanzas',
+        why: 'Ahorrar cada semana para metas y emergencias.',
+        target: 'Meta anual de ahorro constante',
+        progress: 40,
+      },
+      {
+        id: 'ag_4',
+        title: 'Crear un hogar bonito y en orden',
+        categoryId: 'gcat_personal',
+        why: 'Tener un espacio que me inspire paz y enfoque.',
+        target: 'Renovar y organizar cada rincón',
+        progress: 20,
+      },
     ],
     monthlyGoals: [
       {

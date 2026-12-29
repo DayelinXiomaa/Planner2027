@@ -1356,6 +1356,96 @@ input:focus, select:focus, textarea:focus {
   .money-form, .money-form-row2 { grid-template-columns: 1fr; }
 }
 
+/* === OBJETIVOS ANUALES 2027 === */
+.annual-overview {
+  margin-bottom: 16px;
+}
+.annual-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.annual-stat-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(158, 74, 102, 0.14);
+}
+.annual-stat-num {
+  font-family: var(--serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: var(--wine-900);
+  line-height: 1.1;
+}
+.annual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+.annual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--ag-color, #9e4a66);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.annual-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px rgba(152, 86, 108, 0.2);
+}
+.annual-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.annual-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(158, 74, 102, 0.14);
+}
+.annual-why {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-mid);
+  line-height: 1.25;
+}
+.annual-slider {
+  width: 100%;
+  accent-color: var(--wine-700);
+  cursor: pointer;
+}
+.annual-linked-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.annual-linked-chip {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(158, 74, 102, 0.1);
+  color: var(--wine-900);
+}
+@media (max-width: 600px) {
+  .annual-stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .annual-stat-box { padding: 10px 8px; text-align: center; }
+  .annual-stat-num { font-size: 1.45rem; }
+}
+
 /* === CALENDAR === */
 .cal-filters {
   display: flex;

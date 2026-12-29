@@ -45,7 +45,7 @@ const NAV_GROUPS = [
   {
     label: 'Visión',
     items: [
-      { id: 'annual', label: 'Objetivos Anuales', icon: '◎', soon: true },
+      { id: 'annual', label: 'Objetivos Anuales', icon: '◎' },
     ],
   },
   {
@@ -1514,6 +1514,232 @@ function renderMoney() {
   `;
 }
 
+function ensureAnnualGoals() {
+  const s = store.state;
+  const defaults = [
+    {
+      id: 'ag_1',
+      title: 'Construir hábitos consistentes todo 2027',
+      categoryId: 'gcat_salud',
+      why: 'Sentirme con energía, calma y claridad mental cada día.',
+      target: 'Rutina de mañana + 3 entrenamientos/semana',
+      progress: 35,
+    },
+    {
+      id: 'ag_2',
+      title: 'Crecer profesionalmente con calma y foco',
+      categoryId: 'gcat_carrera',
+      why: 'Avanzar en mis proyectos clave sin agotarme.',
+      target: 'Completar 2 certificaciones y portafolio',
+      progress: 25,
+    },
+    {
+      id: 'ag_3',
+      title: 'Fondo de tranquilidad financiera',
+      categoryId: 'gcat_finanzas',
+      why: 'Ahorrar cada semana para metas y emergencias.',
+      target: 'Meta anual de ahorro constante',
+      progress: 40,
+    },
+    {
+      id: 'ag_4',
+      title: 'Crear un hogar bonito y en orden',
+      categoryId: 'gcat_personal',
+      why: 'Tener un espacio que me inspire paz y enfoque.',
+      target: 'Renovar y organizar cada rincón',
+      progress: 20,
+    },
+  ];
+  if (!Array.isArray(s.annualGoals) || !s.annualGoals.length) {
+    s.annualGoals = defaults;
+    return s.annualGoals;
+  }
+  // Enrich older minimal annual goals with category/why/progress examples
+  s.annualGoals.forEach((ag, idx) => {
+    const fb = defaults[idx % defaults.length];
+    if (!ag.categoryId) ag.categoryId = fb.categoryId;
+    if (ag.why === undefined) ag.why = fb.why;
+    if (ag.target === undefined) ag.target = fb.target;
+    if (typeof ag.progress !== 'number') ag.progress = fb.progress;
+  });
+  return s.annualGoals;
+}
+
+function renderAnnualGoals() {
+  const s = store.state;
+  const goals = ensureAnnualGoals();
+  const total = goals.length;
+  const completed = goals.filter((g) => (g.progress || 0) >= 100).length;
+  const avgPct = total ? Math.round(goals.reduce((a, g) => a + Math.min(100, Math.max(0, Number(g.progress) || 0)), 0) / total) : 0;
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div>
+        <h1 class="page-title-light">Objetivos Anuales 2027</h1>
+        <span class="muted-light">Tu visión grande dividida en metas con propósito y avance real</span>
+      </div>
+      <button type="button" class="btn-primary" id="newAnnualGoalBtn">+ Nuevo objetivo anual</button>
+    </div>
+
+    <section class="blush-card annual-overview">
+      <div class="annual-stats-row">
+        <div class="annual-stat-box">
+          <div class="muted">Metas 2027</div>
+          <div class="annual-stat-num">${total}</div>
+        </div>
+        <div class="annual-stat-box">
+          <div class="muted">Progreso global</div>
+          <div class="annual-stat-num" style="color:#3e8a64">${avgPct}%</div>
+        </div>
+        <div class="annual-stat-box">
+          <div class="muted">Cumplidas</div>
+          <div class="annual-stat-num">${completed}</div>
+        </div>
+      </div>
+      <div class="progress-track" style="height:9px;margin-bottom:14px">
+        <div class="progress-fill" style="width:${avgPct}%;background:linear-gradient(90deg,#e093aa,#9e4a66)"></div>
+      </div>
+      <div class="rings-grid">
+        ${s.goalCategories
+          .map((cat) => {
+            const catGoals = goals.filter((g) => g.categoryId === cat.id);
+            const pct = catGoals.length
+              ? Math.round(catGoals.reduce((a, g) => a + (Number(g.progress) || 0), 0) / catGoals.length)
+              : 0;
+            return renderProgressRing(pct, cat.color, cat.name, `${catGoals.length} meta(s)`);
+          })
+          .join('')}
+      </div>
+    </section>
+
+    <div class="annual-grid">
+      ${goals
+        .map((g) => {
+          const cat = s.goalCategories.find((c) => c.id === g.categoryId) || s.goalCategories[0];
+          const linked = s.monthlyGoals.filter((m) => m.annualGoalId === g.id);
+          const pct = Math.min(100, Math.max(0, Number(g.progress) || 0));
+          return `
+            <article class="blush-card annual-card" style="--ag-color:${cat?.color || '#9e4a66'}">
+              <div class="annual-card-top">
+                <span class="annual-cat-pill">
+                  <span style="width:8px;height:8px;border-radius:50%;background:${cat?.color || '#9e4a66'}"></span>
+                  ${esc(cat?.icon || '✦')} ${esc(cat?.name || 'General')}
+                </span>
+                <button type="button" class="icon-btn" style="width:26px;height:26px;font-size:0.78rem" data-edit-annual="${g.id}" title="Editar objetivo">✎</button>
+              </div>
+              <h3 class="card-title-serif" style="font-size:1.35rem">${esc(g.title)}</h3>
+              ${g.why ? `<p class="annual-why">“${esc(g.why)}”</p>` : ''}
+              ${g.target ? `<div class="muted">Meta: ${esc(g.target)}</div>` : ''}
+
+              <div style="margin-top:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-bottom:4px">
+                  <span class="muted">Avance</span>
+                  <strong style="color:var(--wine-900)" id="agPct_${g.id}">${pct}%</strong>
+                </div>
+                <input type="range" class="annual-slider" min="0" max="100" step="5" value="${pct}" data-annual-slider="${g.id}">
+              </div>
+
+              ${
+                linked.length
+                  ? `<div class="annual-linked-chips">
+                      ${linked.slice(0, 3).map((m) => `<span class="annual-linked-chip">${MONTHS_SHORT[m.month]}: ${esc(m.title)}</span>`).join('')}
+                    </div>`
+                  : `<span class="muted" style="font-size:0.74rem">Sin objetivos mensuales vinculados aún</span>`
+              }
+            </article>`;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function openAnnualGoalModal(goal = null) {
+  const s = store.state;
+  const isNew = !goal;
+  const data = goal || {
+    title: '',
+    categoryId: s.goalCategories[0]?.id || 'gcat_personal',
+    why: '',
+    target: '',
+    progress: 0,
+  };
+  let draftCat = data.categoryId;
+
+  const draw = () => {
+    openModal(`
+      <h2 class="card-title-serif" style="margin-bottom:12px">${isNew ? 'Nuevo objetivo anual 2027' : 'Editar objetivo anual'}</h2>
+      <label class="pill-group-label" style="margin-top:0">Objetivo</label>
+      <input type="text" id="agTitleInp" class="modal-underline-input" value="${esc(data.title)}" placeholder="Ej: Ahorrar para mi viaje...">
+
+      <span class="pill-group-label">Categoría</span>
+      <div class="pill-group" style="margin-bottom:12px">
+        ${s.goalCategories
+          .map(
+            (c) =>
+              `<button type="button" class="choice-pill ${draftCat === c.id ? 'selected' : ''}" data-ag-cat="${c.id}">${esc(c.name)}</button>`
+          )
+          .join('')}
+      </div>
+
+      <label class="pill-group-label">¿Por qué es importante para ti?</label>
+      <input type="text" id="agWhyInp" style="width:100%;margin-bottom:10px" value="${esc(data.why || '')}" placeholder="Ej: Sentirme con paz y libertad...">
+
+      <label class="pill-group-label">Meta concreta</label>
+      <input type="text" id="agTargetInp" style="width:100%;margin-bottom:14px" value="${esc(data.target || '')}" placeholder="Ej: Leer 12 libros este año">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <button type="button" class="btn-primary" id="agSaveBtn">Guardar</button>
+          ${!isNew ? `<button type="button" class="btn-danger-text" id="agDelBtn">Eliminar</button>` : ''}
+        </div>
+        <button type="button" class="card-link" id="agCancelBtn">Cerrar</button>
+      </div>
+    `);
+    document.getElementById('agTitleInp').oninput = (e) => (data.title = e.target.value);
+    document.getElementById('agWhyInp').oninput = (e) => (data.why = e.target.value);
+    document.getElementById('agTargetInp').oninput = (e) => (data.target = e.target.value);
+    document.querySelectorAll('[data-ag-cat]').forEach((b) => {
+      b.onclick = () => {
+        draftCat = b.dataset.agCat;
+        draw();
+      };
+    });
+    document.getElementById('agCancelBtn').onclick = closeModal;
+    if (document.getElementById('agDelBtn')) {
+      document.getElementById('agDelBtn').onclick = () => {
+        s.annualGoals = s.annualGoals.filter((x) => x.id !== goal.id);
+        store.save();
+        closeModal();
+        renderApp();
+        showToast('Objetivo anual eliminado');
+      };
+    }
+    document.getElementById('agSaveBtn').onclick = () => {
+      if (!data.title?.trim()) return;
+      if (isNew) {
+        ensureAnnualGoals().push({
+          id: uid('ag'),
+          title: data.title.trim(),
+          categoryId: draftCat,
+          why: data.why?.trim() || '',
+          target: data.target?.trim() || '',
+          progress: 0,
+        });
+      } else {
+        goal.title = data.title.trim();
+        goal.categoryId = draftCat;
+        goal.why = data.why?.trim() || '';
+        goal.target = data.target?.trim() || '';
+      }
+      store.save();
+      closeModal();
+      renderApp();
+      showToast(isNew ? 'Objetivo anual creado' : 'Objetivo anual actualizado');
+    };
+  };
+  draw();
+}
+
 function renderApp() {
   renderNav();
   const main = document.getElementById('main');
@@ -1526,7 +1752,7 @@ function renderApp() {
   else if (currentPage === 'health') main.innerHTML = renderHealth();
   else if (currentPage === 'money') main.innerHTML = renderMoney();
   else if (currentPage === 'settings') main.innerHTML = renderSettings();
-  else if (currentPage === 'annual') main.innerHTML = renderComingSoon('Objetivos Anuales');
+  else if (currentPage === 'annual') main.innerHTML = renderAnnualGoals();
   wireEvents();
 }
 
@@ -2297,6 +2523,28 @@ function wireEvents() {
       renderApp();
       showToast('Movimiento eliminado');
     };
+  });
+
+  // Objetivos Anuales 2027
+  if (document.getElementById('newAnnualGoalBtn')) {
+    document.getElementById('newAnnualGoalBtn').onclick = () => openAnnualGoalModal(null);
+  }
+  document.querySelectorAll('[data-edit-annual]').forEach((b) => {
+    b.onclick = () => {
+      const g = ensureAnnualGoals().find((x) => x.id === b.dataset.editAnnual);
+      if (g) openAnnualGoalModal(g);
+    };
+  });
+  document.querySelectorAll('[data-annual-slider]').forEach((sl) => {
+    sl.oninput = () => {
+      const g = ensureAnnualGoals().find((x) => x.id === sl.dataset.annualSlider);
+      if (!g) return;
+      g.progress = Number(sl.value);
+      const lbl = document.getElementById(`agPct_${g.id}`);
+      if (lbl) lbl.textContent = `${g.progress}%`;
+      store.save();
+    };
+    sl.onchange = () => renderApp();
   });
 }
 
