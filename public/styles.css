@@ -92,7 +92,7 @@ body {
   gap: 24px;
 }
 
-/* Left Sidebar (static at top, does not follow while scrolling) */
+/* Left Sidebar (full viewport height, stays anchored smoothly) */
 .sidebar {
   width: 214px;
   flex: none;
@@ -101,16 +101,19 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  background: rgba(255, 246, 249, 0.62);
+  background: rgba(255, 246, 249, 0.68);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 18px 38px rgba(152, 86, 108, 0.16);
-  position: relative;
+  position: sticky;
+  top: 16px;
   align-self: flex-start;
-  height: auto;
-  overflow: visible;
+  height: calc(100vh - 32px);
+  overflow-y: auto;
+  scrollbar-width: none;
 }
+.sidebar::-webkit-scrollbar { display: none; }
 
 .brand {
   padding: 2px 10px 16px;
