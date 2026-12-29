@@ -1,0 +1,313 @@
+{
+  "userName": "Xiomi",
+  "settings": {
+    "googleClientId": "",
+    "geminiApiKey": "",
+    "hiddenPages": [],
+    "weekdayReviewTime": "07:00",
+    "sundayReviewTime": "17:00"
+  },
+  "calendars": [
+    {
+      "id": "cal_personal",
+      "name": "Personal",
+      "color": "#f7b8c8",
+      "visible": true,
+      "googleId": ""
+    },
+    {
+      "id": "cal_trabajo",
+      "name": "Trabajo",
+      "color": "#c8b6ff",
+      "visible": false,
+      "googleId": ""
+    },
+    {
+      "id": "cal_salud",
+      "name": "Bienestar",
+      "color": "#b5ead7",
+      "visible": false,
+      "googleId": ""
+    },
+    {
+      "id": "cal_estudio",
+      "name": "Proyectos",
+      "color": "#ffd6a5",
+      "visible": true,
+      "googleId": ""
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_1",
+      "calendarId": "cal_personal",
+      "title": "Café y revisión del día",
+      "date": "2026-12-28",
+      "startTime": "08:30",
+      "endTime": "09:00",
+      "notes": "Revisar prioridades en Inicio",
+      "googleEventId": ""
+    },
+    {
+      "id": "ev_2",
+      "calendarId": "cal_trabajo",
+      "title": "Bloque de enfoque profundo",
+      "date": "2026-12-28",
+      "startTime": "10:00",
+      "endTime": "12:00",
+      "notes": "Sin notificaciones",
+      "googleEventId": ""
+    },
+    {
+      "id": "ev_3",
+      "calendarId": "cal_salud",
+      "title": "Caminata o pilates",
+      "date": "2026-12-29",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "notes": "",
+      "googleEventId": ""
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk_1",
+      "title": "Definir mis 3 prioridades de la semana",
+      "dueDate": "2026-12-28",
+      "priority": "Alta",
+      "recurrence": "weekly_mon",
+      "done": true,
+      "_spawnedNext": true
+    },
+    {
+      "id": "tsk_2",
+      "title": "Subir mis fotos al Vision Board 2027",
+      "dueDate": "2026-12-28",
+      "priority": "Media",
+      "recurrence": "none",
+      "done": false
+    },
+    {
+      "id": "tsk_3",
+      "title": "Revisar presupuesto mensual",
+      "dueDate": "2026-12-30",
+      "priority": "Baja",
+      "recurrence": "monthly_1",
+      "done": false
+    },
+    {
+      "id": "tsk_my8652aq_1wr9",
+      "title": "Definir mis 3 prioridades de la semana",
+      "dueDate": "2027-01-04",
+      "priority": "Alta",
+      "recurrence": "weekly_mon",
+      "done": false
+    }
+  ],
+  "weeklyTop3": [
+    {
+      "id": "top_tsk_3",
+      "taskId": "tsk_3",
+      "title": "Revisar presupuesto mensual",
+      "dueDate": "2026-12-30",
+      "done": false
+    }
+  ],
+  "needsYou": [],
+  "visionBoard": [
+    {
+      "id": "vis_my84dh2e_6ruz",
+      "title": "f7779d4237e0a83916c1f85e8a473e55.jpg",
+      "url": "/uploads/1798513286048_f7779d4237e0a83916c1f85e8a473e55jpg.jpg",
+      "fit": "contain"
+    }
+  ],
+  "goalCategories": [
+    {
+      "id": "gcat_carrera",
+      "name": "Carrera y Proyectos",
+      "icon": "✦",
+      "color": "#f7b8c8"
+    },
+    {
+      "id": "gcat_salud",
+      "name": "Salud y Bienestar",
+      "icon": "✿",
+      "color": "#b5ead7"
+    },
+    {
+      "id": "gcat_finanzas",
+      "name": "Finanzas",
+      "icon": "◈",
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "gcat_personal",
+      "name": "Personal y Hogar",
+      "icon": "⌂",
+      "color": "#c8b6ff"
+    }
+  ],
+  "annualGoals": [
+    {
+      "id": "ag_1",
+      "title": "Construir hábitos consistentes todo 2027"
+    },
+    {
+      "id": "ag_2",
+      "title": "Crecer profesionalmente con calma y foco"
+    },
+    {
+      "id": "ag_3",
+      "title": "Fondo de tranquilidad financiera"
+    }
+  ],
+  "monthlyGoals": [
+    {
+      "id": "mg_1",
+      "month": 11,
+      "year": 2027,
+      "categoryId": "gcat_carrera",
+      "title": "Dejar listo mi sistema de planner y rutinas",
+      "status": "done",
+      "annualGoalId": "ag_2"
+    },
+    {
+      "id": "mg_2",
+      "month": 11,
+      "year": 2027,
+      "categoryId": "gcat_salud",
+      "title": "Moverme al menos 3 veces por semana",
+      "status": "done",
+      "annualGoalId": "ag_1"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note_1",
+      "title": "Ideas para 2027",
+      "body": "Espacios que me den paz, menos ruido y más intención cada mañana.",
+      "isChecklist": false,
+      "items": [],
+      "color": "rgba(247, 184, 200, 0.20)",
+      "pinned": true,
+      "project": "Personal",
+      "tags": [
+        "2027",
+        "visión"
+      ],
+      "deletedAt": null,
+      "updatedAt": "2026-12-29T02:05:15.201Z"
+    },
+    {
+      "id": "note_2",
+      "title": "Checklist de inicio de mes",
+      "body": "",
+      "isChecklist": true,
+      "items": [
+        {
+          "id": "ni_1",
+          "text": "Revisar calendario del mes",
+          "done": true
+        },
+        {
+          "id": "ni_2",
+          "text": "Elegir objetivos por categoría",
+          "done": false
+        }
+      ],
+      "color": "rgba(200, 182, 255, 0.18)",
+      "pinned": true,
+      "project": "Rutinas",
+      "tags": [
+        "mensual"
+      ],
+      "deletedAt": null,
+      "updatedAt": "2026-12-29T02:05:15.201Z"
+    }
+  ],
+  "lastWeekdayReview": "",
+  "lastSundayReview": "2026-12-28",
+  "health": {
+    "mealTimes": {
+      "breakfast": "08:00",
+      "lunch": "13:00",
+      "dinner": "19:30"
+    },
+    "mealsLog": {
+      "2026-12-28": {
+        "breakfast": true
+      },
+      "2026-12-29": {
+        "breakfast": true
+      }
+    },
+    "waterTargetWeekly": 56,
+    "waterGlassesWeek": 21,
+    "waterLog": {},
+    "workoutTargetWeekly": 3,
+    "workoutsWeek": [
+      {
+        "id": "wk_1",
+        "label": "Sesión 1",
+        "day": "Lun",
+        "type": "Fuerza / Pilates",
+        "done": true
+      },
+      {
+        "id": "wk_2",
+        "label": "Sesión 2",
+        "day": "Mié",
+        "type": "Cardio / Caminata",
+        "done": false
+      },
+      {
+        "id": "wk_3",
+        "label": "Sesión 3",
+        "day": "Vie",
+        "type": "Movilidad / Yoga",
+        "done": false
+      }
+    ]
+  },
+  "finance": {
+    "currency": "S/",
+    "weeklySavingsGoal": 150,
+    "weeklySavingsAmount": 0,
+    "coinStep": 10,
+    "transactions": [
+      {
+        "id": "tx_my86iple_wovh",
+        "type": "expense",
+        "title": "Café de tarde",
+        "amount": 13,
+        "category": "Alimentación",
+        "date": "2026-12-28"
+      },
+      {
+        "id": "tx_1",
+        "type": "income",
+        "title": "Sueldo / Trabajo",
+        "amount": 1800,
+        "category": "Trabajo",
+        "date": "2026-12-28"
+      },
+      {
+        "id": "tx_2",
+        "type": "expense",
+        "title": "Supermercado semanal",
+        "amount": 145,
+        "category": "Alimentación",
+        "date": "2026-12-28"
+      },
+      {
+        "id": "tx_3",
+        "type": "expense",
+        "title": "Transporte y café",
+        "amount": 42,
+        "category": "Movilidad",
+        "date": "2026-12-28"
+      }
+    ]
+  }
+}

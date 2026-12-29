@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Planner 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="satin-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+    <main class="main-content" id="main"></main>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil"></nav>
+
+  <button class="chat-fab" id="chatFab" aria-label="Abrir Sasha IA" title="Sasha IA">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M8 10h8M8 13h5"></path>
+    </svg>
+  </button>
+
+  <section class="chat-drawer" id="chatDrawer" hidden aria-label="Sasha IA">
+    <header class="chat-header">
+      <div>
+        <h2>Sasha IA</h2>
+        <p class="muted">Lee tus tareas, calendario, objetivos y notas</p>
+      </div>
+      <button class="icon-btn" id="chatClose" aria-label="Cerrar chat">✕</button>
+    </header>
+    <div class="chat-chips" id="chatChips">
+      <button class="chip-btn" data-prompt="¿Cómo es mi semana?">¿Cómo es mi semana?</button>
+      <button class="chip-btn" data-prompt="¿Qué debería dejar hoy?">¿Qué debería dejar hoy?</button>
+      <button class="chip-btn" data-prompt="Resume mis objetivos de este mes">Objetivos del mes</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ej: Mueve 'Subir mis fotos'..." autocomplete="off" required>
+      <button type="submit" class="btn-primary">Enviar</button>
+    </form>
+  </section>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
