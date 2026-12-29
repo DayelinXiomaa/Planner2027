@@ -1294,20 +1294,32 @@ function renderMoney() {
     </div>
 
     <div class="money-kpi-grid">
-      <div class="blush-card money-kpi">
-        <div class="muted">Ganancias del mes</div>
+      <div class="blush-card money-kpi" data-edit-kpi="income" title="Toca para cambiar ganancias del mes">
+        <div class="money-kpi-head">
+          <div class="muted">Ganancias del mes</div>
+          <span class="money-kpi-edit">Editar</span>
+        </div>
         <div class="money-kpi-val is-income">+ ${fmt(monthIncome)}</div>
       </div>
-      <div class="blush-card money-kpi">
-        <div class="muted">Gastos semanales</div>
+      <div class="blush-card money-kpi" data-edit-kpi="weekExp" title="Toca para cambiar gastos semanales">
+        <div class="money-kpi-head">
+          <div class="muted">Gastos semanales</div>
+          <span class="money-kpi-edit">Editar</span>
+        </div>
         <div class="money-kpi-val is-expense">- ${fmt(weekExpenses)}</div>
       </div>
-      <div class="blush-card money-kpi">
-        <div class="muted">Gastos del mes</div>
+      <div class="blush-card money-kpi" data-edit-kpi="monthExp" title="Toca para cambiar gastos del mes">
+        <div class="money-kpi-head">
+          <div class="muted">Gastos del mes</div>
+          <span class="money-kpi-edit">Editar</span>
+        </div>
         <div class="money-kpi-val is-expense">- ${fmt(monthExpenses)}</div>
       </div>
-      <div class="blush-card money-kpi">
-        <div class="muted">Balance mensual</div>
+      <div class="blush-card money-kpi" data-edit-kpi="balance" title="Toca para ajustar el balance mensual">
+        <div class="money-kpi-head">
+          <div class="muted">Balance mensual</div>
+          <span class="money-kpi-edit">Editar</span>
+        </div>
         <div class="money-kpi-val ${balance >= 0 ? 'is-income' : 'is-expense'}">${balance >= 0 ? '+' : '-'} ${fmt(Math.abs(balance))}</div>
       </div>
     </div>
@@ -1486,8 +1498,9 @@ function renderMoney() {
                       <div class="muted" style="font-size:0.73rem">${esc(t.category || (t.type === 'income' ? 'Trabajo' : 'General'))} · ${esc(t.date)}</div>
                     </div>
                   </div>
-                  <div style="display:flex;align-items:center;gap:10px;flex:none">
+                  <div style="display:flex;align-items:center;gap:8px;flex:none">
                     <span class="tx-amount ${t.type}">${t.type === 'income' ? '+' : '-'} ${fmt(t.amount)}</span>
+                    <button type="button" class="icon-btn" style="width:24px;height:24px;font-size:0.75rem" data-edit-tx="${t.id}" title="Editar monto">✎</button>
                     <button type="button" class="btn-danger-text" data-del-tx="${t.id}" title="Eliminar">✕</button>
                   </div>
                 </div>`
@@ -2171,6 +2184,110 @@ function wireEvents() {
       showToast(fd.type === 'income' ? 'Ganancia registrada' : 'Gasto registrado');
     };
   }
+
+  document.querySelectorAll('[data-edit-tx]').forEach((b) => {
+    b.onclick = () => {
+      const f = ensureFinance();
+      const tx = f.transactions.find((x) => x.id === b.dataset.editTx);
+      if (!tx) return;
+      openModal(`
+        <h2 class="card-title-serif" style="margin-bottom:12px">Editar movimiento</h2>
+        <form id="editTxForm" style="display:grid;gap:10px">
+          <label class="pill-group-label" style="margin:0">Descripción</label>
+          <input type="text" name="title" value="${esc(tx.title)}" required>
+          <label class="pill-group-label" style="margin:0">Monto (${esc(f.currency || 'S/')})</label>
+          <input type="number" name="amount" min="0.01" step="0.01" value="${tx.amount}" required>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+            <button type="button" class="btn-soft" id="editTxCancel">Cancelar</button>
+            <button type="submit" class="btn-primary">Guardar</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editTxCancel').onclick = closeModal;
+      document.getElementById('editTxForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        const val = Number(fd.amount);
+        if (!(val > 0)) return;
+        tx.title = fd.title.trim() || tx.title;
+        tx.amount = val;
+        store.save();
+        closeModal();
+        renderApp();
+        showToast('Movimiento actualizado');
+      };
+    };
+  });
+
+  document.querySelectorAll('[data-edit-kpi]').forEach((card) => {
+    card.onclick = () => {
+      const f = ensureFinance();
+      const kind = card.dataset.editKpi;
+      const cur = f.currency || 'S/';
+      const today = isoDate();
+      const curMonthPrefix = today.slice(0, 7);
+      const weekSet = new Set(getWeekDates(0));
+      const txs = f.transactions || [];
+      const sumBy = (arr, type) => arr.filter((t) => t.type === type).reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+      const weekExpenses = sumBy(txs.filter((t) => weekSet.has(t.date)), 'expense');
+      const monthExpenses = sumBy(txs.filter((t) => (t.date || '').startsWith(curMonthPrefix)), 'expense');
+      const monthIncome = sumBy(txs.filter((t) => (t.date || '').startsWith(curMonthPrefix)), 'income');
+      const balance = monthIncome - monthExpenses;
+
+      const meta = {
+        income: { title: 'Ganancias del mes', val: monthIncome, min: 0 },
+        weekExp: { title: 'Gastos semanales', val: weekExpenses, min: 0 },
+        monthExp: { title: 'Gastos del mes', val: monthExpenses, min: 0 },
+        balance: { title: 'Balance mensual', val: balance, min: -999999 },
+      }[kind];
+
+      openModal(`
+        <h2 class="card-title-serif" style="margin-bottom:8px">Cambiar ${esc(meta.title)}</h2>
+        <p class="muted" style="margin-bottom:12px">Escribe el nuevo monto exacto (${esc(cur)}). Se ajustará automáticamente en tus movimientos y balance.</p>
+        <form id="editKpiForm" style="display:grid;gap:10px">
+          <input type="number" name="value" min="${meta.min}" step="0.01" value="${meta.val.toFixed(2)}" required style="font-size:1.15rem;font-weight:600">
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+            <button type="button" class="btn-soft" id="editKpiCancel">Cancelar</button>
+            <button type="submit" class="btn-primary">Guardar monto</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editKpiCancel').onclick = closeModal;
+      document.getElementById('editKpiForm').onsubmit = (e) => {
+        e.preventDefault();
+        const target = Number(new FormData(e.target).get('value'));
+        if (Number.isNaN(target)) return;
+
+        if (kind === 'income') {
+          f.transactions = txs.filter((t) => !(t.type === 'income' && (t.date || '').startsWith(curMonthPrefix)));
+          if (target > 0) {
+            f.transactions.unshift({ id: uid('tx'), type: 'income', title: 'Ganancias del mes', amount: target, category: 'Trabajo', date: today });
+          }
+        } else if (kind === 'weekExp') {
+          f.transactions = txs.filter((t) => !(t.type === 'expense' && weekSet.has(t.date)));
+          if (target > 0) {
+            f.transactions.unshift({ id: uid('tx'), type: 'expense', title: 'Gastos semanales', amount: target, category: 'Otros', date: today });
+          }
+        } else if (kind === 'monthExp') {
+          f.transactions = txs.filter((t) => !(t.type === 'expense' && (t.date || '').startsWith(curMonthPrefix)));
+          if (target > 0) {
+            f.transactions.unshift({ id: uid('tx'), type: 'expense', title: 'Gastos del mes', amount: target, category: 'Otros', date: today });
+          }
+        } else if (kind === 'balance') {
+          const desiredIncome = Math.max(0, target + monthExpenses);
+          f.transactions = txs.filter((t) => !(t.type === 'income' && (t.date || '').startsWith(curMonthPrefix)));
+          if (desiredIncome > 0) {
+            f.transactions.unshift({ id: uid('tx'), type: 'income', title: 'Ganancias del mes (ajustado)', amount: desiredIncome, category: 'Trabajo', date: today });
+          }
+        }
+
+        store.save();
+        closeModal();
+        renderApp();
+        showToast(`${meta.title} actualizado`);
+      };
+    };
+  });
 
   document.querySelectorAll('[data-del-tx]').forEach((b) => {
     b.onclick = () => {
