@@ -45,7 +45,7 @@ const NAV_GROUPS = [
   {
     label: 'Visión',
     items: [
-      { id: 'annual', label: 'Objetivos Anuales', icon: '◎' },
+      { id: 'annual', label: 'Objetivos Anuales', shortLabel: 'Anual', icon: '◎', mobile: true },
     ],
   },
   {
